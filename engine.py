@@ -33,7 +33,7 @@ class RoundResult:
         """امتیاز اضافه — تنها راهِ مجاز برای عوض‌کردن points."""
         self._points += amount
 
-ROUNDS = 5
+ROUNDS = 4
 TIME_LIMIT = 30
 POINTS = 10
 SPEED_BONUS = 3

@@ -1,19 +1,14 @@
 import time
 
+from storage import QuestionBank
+
 from rich.console import Console
 
 from engine import Match, Question, RoundResult, ROUNDS, TIME_LIMIT
 
 console = Console()
-
-questions: list[Question] = [
-    Question("پایتخت ژاپن کدام است؟", ["توکیو", "کیوتو", "اوساکا", "سئول"], "A"),
-    Question("بزرگ‌ترین سیاره‌ی منظومه‌ی شمسی؟", ["زمین", "زحل", "مشتری", "نپتون"], "C"),
-    Question("نماد شیمیایی طلا چیست؟", ["Ag", "Au", "Fe", "Gd"], "B"),
-    Question("شاهنامه اثر کیست؟", ["حافظ", "سعدی", "فردوسی", "مولوی"], "C"),
-    Question("خروجی len('سلام') چیست؟", ["3", "4", "5", "خطا"], "B"),
-]
-
+bank=QuestionBank()
+questions=bank.pick()
 
 def ask(player: str, question: Question, round_no: int) -> tuple[str, float]:
     """سؤال را نشان می‌دهد، جواب می‌گیرد، و مدت پاسخ‌گویی را برمی‌گرداند."""
